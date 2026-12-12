@@ -44,6 +44,7 @@ dependencies {
     implementation(libs.material)
     implementation("com.google.android.gms:play-services-maps:19.0.0")
     implementation("com.android.volley:volley:1.2.1")
+    implementation("com.google.zxing:core:3.5.3")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

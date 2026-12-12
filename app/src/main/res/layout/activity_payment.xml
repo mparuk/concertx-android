@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#EFF6FF">
+    <LinearLayout android:id="@+id/paymentHeader" android:layout_width="0dp" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:background="#0047AB"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <TextView android:id="@+id/paymentBack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="‹" android:textColor="@android:color/white" android:textSize="30sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingStart="12dp" android:text="Payment" android:textColor="@android:color/white" android:textStyle="bold" />
+        <TextView android:id="@+id/countdownText" android:background="@drawable/bg_timer" android:paddingHorizontal="10dp" android:paddingVertical="5dp" android:text="15:00" android:textColor="#B42318" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <ScrollView android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true" app:layout_constraintTop_toBottomOf="@id/paymentHeader" app:layout_constraintBottom_toTopOf="@id/paymentBottom" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_white_card" android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Total Payment" android:textColor="#51627A" android:textSize="13sp" />
+                <TextView android:id="@+id/paymentOrderId" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:text="#TRX-00000000" android:textColor="#0047AB" android:textSize="12sp" />
+                <TextView android:id="@+id/paymentTotal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rp 0" android:textColor="#10233F" android:textSize="26sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_white_card" android:orientation="vertical" android:padding="18dp">
+                <TextView android:id="@+id/paymentMethodTitle" style="@style/CheckoutSection" android:text="Payment Method" />
+                <TextView android:id="@+id/instructionLabel" style="@style/CheckoutText" android:layout_marginTop="8dp" android:text="Payment instructions" />
+                <LinearLayout android:id="@+id/virtualAccountPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Virtual Account Number" android:textColor="#0047AB" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="8dp">
+                        <TextView android:id="@+id/virtualAccountNumber" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="#F0F4FA" android:padding="12dp" android:text="88012 0812 3456 789" android:textColor="#10233F" />
+                        <Button android:id="@+id/copyAccountButton" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" android:backgroundTint="#0047AB" android:text="Copy" android:textColor="@android:color/white" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/qrisPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:visibility="gone">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Scan QRIS to pay" android:textColor="#0047AB" android:textStyle="bold" />
+                    <ImageView android:id="@+id/qrisCode" android:layout_width="190dp" android:layout_height="190dp" android:layout_margin="12dp" android:contentDescription="QR code for this ConcertX order" android:padding="8dp" android:background="@drawable/bg_qris" />
+                </LinearLayout>
+                <TextView android:id="@+id/paymentInstructions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="#F7F9FC" android:padding="14dp" android:text="How to Pay" android:textColor="#334155" android:lineSpacingExtra="5dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <Button android:id="@+id/paymentCompletedButton" android:layout_width="0dp" android:layout_height="54dp" android:layout_margin="12dp" android:backgroundTint="#0047AB" android:text="Confirm Payment Completed" android:textColor="@android:color/white"
+        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#EFF6FF">
+    <ScrollView android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@id/checkoutBottom"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/checkoutBack" style="@style/CheckoutHeader" android:text="‹   Checkout Summary" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_white_card" android:orientation="horizontal" android:padding="14dp">
+                <ImageView android:id="@+id/checkoutPoster" android:layout_width="72dp" android:layout_height="72dp" android:contentDescription="Concert poster" android:scaleType="centerCrop" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+                    <TextView android:id="@+id/checkoutTitle" style="@style/CheckoutTitle" android:text="Concert title" />
+                    <TextView android:id="@+id/checkoutVenueDate" style="@style/CheckoutText" android:layout_marginTop="4dp" android:text="Venue · date" />
+                    <TextView android:id="@+id/checkoutQuantityZone" style="@style/CheckoutText" android:layout_marginTop="4dp" android:text="2 tickets · CAT 1A" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_white_card" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/CheckoutSection" android:text="Attendee Details" />
+                <TextView android:id="@+id/attendeeName" style="@style/CheckoutText" android:layout_marginTop="10dp" android:text="Name" />
+                <TextView android:id="@+id/attendeeEmail" style="@style/CheckoutText" android:text="Email" />
+                <TextView android:id="@+id/attendeePhone" style="@style/CheckoutText" android:text="Phone number" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_white_card" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/CheckoutSection" android:text="Payment Method" />
+                <RadioGroup android:id="@+id/paymentMethodGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <RadioButton android:id="@+id/paymentGopay" style="@style/CheckoutRadio" android:text="GoPay" />
+                    <RadioButton android:id="@+id/paymentBca" style="@style/CheckoutRadio" android:text="BCA Virtual Account" />
+                    <RadioButton android:id="@+id/paymentQris" style="@style/CheckoutRadio" android:text="QRIS" />
+                </RadioGroup>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_white_card" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/CheckoutSection" android:text="Price Breakdown" />
+                <TextView android:id="@+id/ticketBreakdown" style="@style/CheckoutText" android:layout_marginTop="10dp" android:text="Tickets" />
+                <TextView android:id="@+id/serviceFee" style="@style/CheckoutText" android:text="Service Fee   Rp 0" />
+                <TextView android:id="@+id/checkoutTotal" style="@style/CheckoutTotal" android:layout_marginTop="12dp" android:text="Total payment" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:id="@+id/checkoutBottom" android:layout_width="0dp" android:layout_height="wrap_content" android:background="@android:color/white" android:elevation="8dp" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp"
+        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <TextView android:id="@+id/bottomTotal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Total" android:textColor="#0047AB" android:textStyle="bold" />
+        <Button android:id="@+id/confirmPayButton" android:layout_width="wrap_content" android:layout_height="52dp" android:backgroundTint="#0047AB" android:text="Confirm &amp; Pay" android:textColor="@android:color/white" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

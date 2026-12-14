@@ -29,6 +29,10 @@ class OtpManager(context: Context) {
 
     fun getPendingUserId(): Int = preferences.getInt(KEY_PENDING_USER_ID, NO_USER_ID)
 
+    fun getSentAt(): Long = preferences.getLong(KEY_SENT_AT, 0L)
+
+    fun getResendsRemaining(): Int = (MAX_RESENDS - resendCount()).coerceAtLeast(0)
+
     fun isExpired(now: Long = System.currentTimeMillis()): Boolean {
         val sentAt = preferences.getLong(KEY_SENT_AT, 0L)
         return getCode().isNullOrEmpty() || sentAt == 0L || now - sentAt > OTP_VALIDITY_MS

@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EAF5FF">
+    android:background="@color/concertx_surface">
 
     <TextView
         style="@style/ConcertHeading"
@@ -11,6 +11,9 @@
         android:layout_gravity="center"
         android:gravity="center"
         android:padding="24dp"
-        android:text="@string/home_placeholder" />
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/home_placeholder"
+        android:textColor="@color/concertx_on_surface_variant"
+        android:textSize="14sp" />
     <!-- TODO: diganti oleh Anggota 2 -->
 </FrameLayout>

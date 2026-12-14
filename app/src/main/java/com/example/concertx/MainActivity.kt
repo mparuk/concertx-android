@@ -8,6 +8,7 @@ import com.example.concertx.databinding.ActivityMainBinding
 import com.example.concertx.fragment.HomeFragment
 import com.example.concertx.fragment.ProfileFragment
 import com.example.concertx.fragment.TransactionFragment
+import com.example.concertx.ui.AuthUi
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -22,6 +23,7 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        AuthUi.configureMainEdgeToEdge(window, binding.root)
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             val fragment = when (item.itemId) {
                 R.id.navHome -> HomeFragment()
@@ -29,6 +31,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.navProfile -> ProfileFragment()
                 else -> return@setOnItemSelectedListener false
             }
+            AuthUi.setLightStatusBar(window, item.itemId != R.id.navProfile)
             supportFragmentManager.beginTransaction()
                 .replace(R.id.fragmentContainer, fragment)
                 .commit()
@@ -38,5 +41,6 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             binding.bottomNavigation.selectedItemId = R.id.navHome
         }
+        AuthUi.setLightStatusBar(window, binding.bottomNavigation.selectedItemId != R.id.navProfile)
     }
 }

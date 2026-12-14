@@ -14,11 +14,13 @@ import com.example.concertx.auth.SessionManager
 import com.example.concertx.auth.SmsSender
 import com.example.concertx.database.DatabaseHelper
 import com.example.concertx.databinding.ActivityOtpBinding
+import com.example.concertx.ui.AuthUi
 
 class OtpActivity : AppCompatActivity() {
     private lateinit var binding: ActivityOtpBinding
     private lateinit var otpManager: OtpManager
     private var cooldownTimer: CountDownTimer? = null
+    private var expiryTimer: CountDownTimer? = null
 
     private val smsPermissionRequest = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -31,6 +33,7 @@ class OtpActivity : AppCompatActivity() {
         otpManager = OtpManager(this)
         binding = ActivityOtpBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        AuthUi.configureEdgeToEdge(window, binding.root, binding.otpHeader, 40)
 
         val pendingId = intent.getIntExtra(LoginActivity.EXTRA_PENDING_USER_ID, NO_USER_ID)
         if (pendingId == NO_USER_ID || otpManager.getPendingUserId() != pendingId) {
@@ -38,9 +41,17 @@ class OtpActivity : AppCompatActivity() {
             return
         }
 
+        val phoneNumber = DatabaseHelper(this).getUserById(pendingId)?.phoneNumber.orEmpty()
+        binding.otpSubtitle.text = getString(R.string.otp_sent_to, maskPhoneNumber(phoneNumber))
+        binding.otpBackButton.setOnClickListener { finish() }
         binding.submitOtpButton.setOnClickListener { submitOtp() }
         binding.resendCodeLink.setOnClickListener { requestResend() }
+    }
+
+    override fun onStart() {
+        super.onStart()
         updateCooldown()
+        startExpiryCountdown()
     }
 
     private fun submitOtp() {
@@ -117,28 +128,73 @@ class OtpActivity : AppCompatActivity() {
     private fun updateCooldown() {
         cooldownTimer?.cancel()
         val remaining = otpManager.millisUntilResend()
+        val attemptsLeft = otpManager.getResendsRemaining()
         if (remaining <= 0L) {
             binding.resendCodeLink.isEnabled = otpManager.canResendMore()
-            binding.resendCodeLink.text = getString(R.string.resend_code)
+            binding.resendCodeLink.setTextColor(getColor(
+                if (otpManager.canResendMore()) R.color.concertx_primary else R.color.concertx_on_surface_variant,
+            ))
+            binding.resendCodeLink.text = getString(R.string.resend_code_with_attempts, attemptsLeft)
             return
         }
 
         binding.resendCodeLink.isEnabled = false
+        binding.resendCodeLink.setTextColor(getColor(R.color.concertx_on_surface_variant))
         cooldownTimer = object : CountDownTimer(remaining, 1_000L) {
             override fun onTick(millisUntilFinished: Long) {
                 val seconds = ((millisUntilFinished + 999L) / 1_000L).toInt()
-                binding.resendCodeLink.text = getString(R.string.resend_code_countdown, seconds)
+                binding.resendCodeLink.text = getString(
+                    R.string.resend_code_cooldown_attempts,
+                    seconds,
+                    otpManager.getResendsRemaining(),
+                )
             }
 
             override fun onFinish() {
                 binding.resendCodeLink.isEnabled = otpManager.canResendMore()
-                binding.resendCodeLink.text = if (otpManager.canResendMore()) {
-                    getString(R.string.resend_code)
-                } else {
-                    getString(R.string.resend_limit_reached)
-                }
+                binding.resendCodeLink.setTextColor(getColor(
+                    if (otpManager.canResendMore()) R.color.concertx_primary else R.color.concertx_on_surface_variant,
+                ))
+                binding.resendCodeLink.text = getString(
+                    R.string.resend_code_with_attempts,
+                    otpManager.getResendsRemaining(),
+                )
             }
         }.start()
+    }
+
+    private fun startExpiryCountdown() {
+        expiryTimer?.cancel()
+        val sentAt = otpManager.getSentAt()
+        val remaining = (OtpManager.OTP_VALIDITY_MS - (System.currentTimeMillis() - sentAt)).coerceAtLeast(0L)
+        if (sentAt == 0L || remaining == 0L) {
+            binding.otpExpiryText.setText(R.string.otp_expired_ui)
+            return
+        }
+
+        expiryTimer = object : CountDownTimer(remaining, 1_000L) {
+            override fun onTick(millisUntilFinished: Long) {
+                val totalSeconds = ((millisUntilFinished + 999L) / 1_000L).toInt()
+                binding.otpExpiryText.text = getString(
+                    R.string.otp_expires_in,
+                    totalSeconds / 60,
+                    totalSeconds % 60,
+                )
+            }
+
+            override fun onFinish() {
+                binding.otpExpiryText.setText(R.string.otp_expired_ui)
+            }
+        }.start()
+    }
+
+    private fun maskPhoneNumber(phoneNumber: String): String {
+        if (phoneNumber.length < 6) return "X".repeat(phoneNumber.length.coerceAtLeast(1))
+        val visibleStart = 3
+        val visibleEnd = 2
+        return phoneNumber.take(visibleStart) +
+            "X".repeat(phoneNumber.length - visibleStart - visibleEnd) +
+            phoneNumber.takeLast(visibleEnd)
     }
 
     private fun openLogin() {
@@ -152,8 +208,15 @@ class OtpActivity : AppCompatActivity() {
     private fun showToast(messageId: Int) =
         Toast.makeText(this, messageId, Toast.LENGTH_SHORT).show()
 
+    override fun onStop() {
+        cooldownTimer?.cancel()
+        expiryTimer?.cancel()
+        super.onStop()
+    }
+
     override fun onDestroy() {
         cooldownTimer?.cancel()
+        expiryTimer?.cancel()
         super.onDestroy()
     }
 

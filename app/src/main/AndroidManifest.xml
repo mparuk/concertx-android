@@ -29,8 +29,8 @@
         <activity
             android:name=".ConcertDetailActivity"
             android:exported="false" />
-        <activity android:name=".OtpActivity" android:exported="false" />
-        <activity android:name=".RegisterActivity" android:exported="false" />
+        <activity android:name=".OtpActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".RegisterActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".LoginActivity"
             android:exported="true"

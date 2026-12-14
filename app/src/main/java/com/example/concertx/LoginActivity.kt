@@ -4,6 +4,8 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -13,6 +15,7 @@ import com.example.concertx.auth.SessionManager
 import com.example.concertx.auth.SmsSender
 import com.example.concertx.database.DatabaseHelper
 import com.example.concertx.databinding.ActivityLoginBinding
+import com.example.concertx.ui.AuthUi
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
@@ -36,11 +39,33 @@ class LoginActivity : AppCompatActivity() {
 
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        AuthUi.configureEdgeToEdge(window, binding.root, binding.loginHeader, 56)
         database = DatabaseHelper(this)
         binding.loginButton.setOnClickListener { login() }
         binding.registerLink.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
+        AuthUi.setPrompt(binding.registerLink, getString(R.string.register_prompt), "Register") {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+        binding.passwordVisibilityButton.setOnClickListener { togglePasswordVisibility() }
+    }
+
+    private fun togglePasswordVisibility() {
+        val cursorPosition = binding.passwordInput.selectionStart.coerceAtLeast(0)
+        val isVisible = binding.passwordInput.transformationMethod !is PasswordTransformationMethod
+        binding.passwordInput.transformationMethod = if (isVisible) {
+            PasswordTransformationMethod.getInstance()
+        } else {
+            HideReturnsTransformationMethod.getInstance()
+        }
+        binding.passwordInput.setSelection(cursorPosition.coerceAtMost(binding.passwordInput.length()))
+        binding.passwordVisibilityButton.setImageResource(
+            if (isVisible) R.drawable.ic_visibility else R.drawable.ic_visibility_off,
+        )
+        binding.passwordVisibilityButton.contentDescription = getString(
+            if (isVisible) R.string.show_password else R.string.hide_password,
+        )
     }
 
     private fun login() {

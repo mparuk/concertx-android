@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/registerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/concertx_surface"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/registerHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_auth_header"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="40dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="64dp">
+
+            <ImageButton
+                android:id="@+id/registerBackButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_auth_back"
+                android:contentDescription="@string/register_title_back"
+                android:padding="8dp"
+                android:src="@drawable/ic_arrow_back"
+                android:tint="@color/white" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="sans-serif"
+                android:text="@string/register_title"
+                android:textColor="@color/white"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="sans-serif"
+                android:text="@string/register_header_subtitle"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="-40dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_auth_card"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                style="@style/AuthFieldLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/username" />
+            <EditText
+                android:id="@+id/usernameInput"
+                style="@style/AuthInput"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:autofillHints="username"
+                android:background="@drawable/bg_auth_field"
+                android:hint="@string/username_hint_register"
+                android:inputType="textPersonName"
+                android:paddingHorizontal="16dp" />
+
+            <TextView
+                style="@style/AuthFieldLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/password" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp">
+                <EditText
+                    android:id="@+id/passwordInput"
+                    style="@style/AuthInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:autofillHints="newPassword"
+                    android:background="@drawable/bg_auth_field"
+                    android:hint="@string/password_hint_register"
+                    android:inputType="textPassword"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="52dp" />
+                <ImageButton
+                    android:id="@+id/passwordVisibilityButton"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="8dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/show_password"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_visibility"
+                    android:tint="@color/concertx_on_surface_variant" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/AuthFieldLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/email" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp">
+                <EditText
+                    android:id="@+id/emailInput"
+                    style="@style/AuthInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:autofillHints="emailAddress"
+                    android:background="@drawable/bg_auth_field"
+                    android:hint="@string/email_hint_register"
+                    android:inputType="textEmailAddress"
+                    android:paddingStart="48dp"
+                    android:paddingEnd="16dp" />
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="16dp"
+                    android:contentDescription="@string/email_icon_description"
+                    android:src="@drawable/ic_mail"
+                    android:tint="@color/concertx_on_surface_variant" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/AuthFieldLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/phone_number" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp">
+                <EditText
+                    android:id="@+id/phoneInput"
+                    style="@style/AuthInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:autofillHints="phone"
+                    android:background="@drawable/bg_auth_field"
+                    android:hint="@string/phone_hint_register"
+                    android:inputType="phone"
+                    android:paddingStart="48dp"
+                    android:paddingEnd="16dp" />
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="16dp"
+                    android:contentDescription="@string/phone_icon_description"
+                    android:src="@drawable/ic_call"
+                    android:tint="@color/concertx_on_surface_variant" />
+            </FrameLayout>
+            <TextView
+                style="@style/AuthHelperText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/phone_otp_help" />
+
+            <Button
+                android:id="@+id/registerButton"
+                style="@style/AuthPrimaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                app:backgroundTint="@null"
+                android:text="@string/register" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/loginLink"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="@string/login_prompt"
+            android:textColor="@color/concertx_on_surface_variant"
+            android:textSize="14sp" />
+    </LinearLayout>
+</ScrollView>

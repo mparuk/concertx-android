@@ -13,7 +13,7 @@ class DatabaseHelper(context: Context) :
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
             """CREATE TABLE Users (
-                UserID integer(10) PRIMARY KEY AUTOINCREMENT,
+                UserID INTEGER PRIMARY KEY AUTOINCREMENT,
                 Email varchar(255), Username varchar(255), PhoneNumber varchar(255), Password varchar(255)
             )""".trimIndent(),
         )
@@ -27,7 +27,7 @@ class DatabaseHelper(context: Context) :
         )
         db.execSQL(
             """CREATE TABLE "Transaction" (
-                TransactionID integer(10) PRIMARY KEY AUTOINCREMENT,
+                TransactionID INTEGER PRIMARY KEY AUTOINCREMENT,
                 UserId integer(10), ConcertId integer(10), Quantity integer(10),
                 FOREIGN KEY(UserId) REFERENCES Users(UserID),
                 FOREIGN KEY(ConcertId) REFERENCES Concerts(ConcertID)
@@ -87,6 +87,39 @@ class DatabaseHelper(context: Context) :
             phoneNumber = cursor.getString(cursor.getColumnIndexOrThrow("PhoneNumber")),
             password = cursor.getString(cursor.getColumnIndexOrThrow("Password")),
         )
+    }
+
+    /** Inserts a user and returns the new UserID, or -1 if the insert fails. */
+    fun registerUser(username: String, password: String, email: String, phone: String): Long {
+        val values = ContentValues().apply {
+            put("Username", username.trim())
+            put("Password", password)
+            put("Email", email.trim())
+            put("PhoneNumber", phone.trim())
+        }
+        return writableDatabase.insert(TABLE_USERS, null, values)
+    }
+
+    fun isUsernameTaken(username: String): Boolean = readableDatabase.query(
+        TABLE_USERS,
+        arrayOf("UserID"),
+        "Username = ? COLLATE NOCASE",
+        arrayOf(username.trim()),
+        null,
+        null,
+        null,
+    ).use { cursor -> cursor.moveToFirst() }
+
+    fun loginUser(username: String, password: String): Int? = readableDatabase.query(
+        TABLE_USERS,
+        arrayOf("UserID"),
+        "Username = ? COLLATE NOCASE AND Password = ?",
+        arrayOf(username.trim(), password),
+        null,
+        null,
+        null,
+    ).use { cursor ->
+        if (cursor.moveToFirst()) cursor.getInt(cursor.getColumnIndexOrThrow("UserID")) else null
     }
 
     /** Returns the inserted transaction row ID, or -1 when validation/stock checks fail. */

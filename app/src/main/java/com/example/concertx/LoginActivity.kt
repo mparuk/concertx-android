@@ -39,6 +39,11 @@ class LoginActivity : AppCompatActivity() {
 
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        val repoTest = com.example.concertx.database.ConcertRepository(this)
+        repoTest.ensureConcerts { ok ->
+            android.util.Log.d("CONCERTX", "fetch ok=$ok count=${repoTest.count()}")
+            repoTest.getAll().forEach { android.util.Log.d("CONCERTX", "${it.concertId} ${it.title}") }
+        }
         AuthUi.configureEdgeToEdge(window, binding.root, binding.loginHeader, 56)
         database = DatabaseHelper(this)
         binding.loginButton.setOnClickListener { login() }

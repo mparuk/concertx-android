@@ -27,6 +27,9 @@
             android:name=".CheckoutActivity"
             android:exported="false" />
         <activity
+            android:name=".SearchActivity"
+            android:exported="false" />
+        <activity
             android:name=".ConcertDetailActivity"
             android:exported="false" />
         <activity android:name=".OtpActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />

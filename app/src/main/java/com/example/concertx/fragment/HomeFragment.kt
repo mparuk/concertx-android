@@ -15,6 +15,8 @@ import java.text.SimpleDateFormat
 import java.text.NumberFormat
 import java.util.Date
 import java.util.Locale
+import android.content.Intent
+import com.example.concertx.ui.SearchActivity
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
@@ -46,6 +48,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         featuredConcertDate = view.findViewById(R.id.featuredConcertDate)
         featuredConcertTitle = view.findViewById(R.id.featuredConcertTitle)
         featuredConcertInfo = view.findViewById(R.id.featuredConcertInfo)
+
+        view.findViewById<View>(R.id.homeSearchButton).setOnClickListener {
+            startActivity(Intent(requireContext(), SearchActivity::class.java))
+        }
 
         concertAdapter = ConcertAdapter(emptyList()) { concert ->
             Toast.makeText(

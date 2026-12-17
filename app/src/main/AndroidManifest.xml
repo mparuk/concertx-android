@@ -27,7 +27,7 @@
             android:name=".CheckoutActivity"
             android:exported="false" />
         <activity
-            android:name=".SearchActivity"
+            android:name=".ui.SearchActivity"
             android:exported="false" />
         <activity
             android:name=".ConcertDetailActivity"

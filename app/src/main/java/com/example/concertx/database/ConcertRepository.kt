@@ -106,14 +106,41 @@ class ConcertRepository(context: Context) {
     fun getAll(): List<Concert> =
         query("SELECT * FROM Concerts ORDER BY ConcertID", null)
 
+
+
+
     fun search(keyword: String): List<Concert> {
-        val k = keyword.trim()
-        if (k.isEmpty()) return getAll()
-        val like = "%$k%"
-        return query(
-            "SELECT * FROM Concerts WHERE Title LIKE ? OR Artist LIKE ? OR City LIKE ? ORDER BY ConcertID",
-            arrayOf(like, like, like)
-        )
+        val searchKeyword = keyword.trim()
+
+        if (searchKeyword.isEmpty()) return getAll()
+
+        return getAll().filter { concert ->
+
+            val titleMatch = concert.title.contains(
+                searchKeyword, ignoreCase = true
+            )
+
+            val artistMatch = concert.artist.contains(
+                searchKeyword, ignoreCase = true
+            )
+
+            val cityMatch = when {
+                "jakarta".startsWith(searchKeyword, ignoreCase = true) ->
+                    concert.city.equals("Jakarta", true)
+
+                "jogjakarta".startsWith(searchKeyword, ignoreCase = true) ||
+                        "yogyakarta".startsWith(searchKeyword, ignoreCase = true) ->
+                    concert.city.equals("Jogjakarta", true) ||
+                            concert.city.equals("Yogyakarta", true)
+
+                "surabaya".startsWith(searchKeyword, ignoreCase = true) ->
+                    concert.city.equals("Surabaya", true)
+
+                else -> false
+            }
+
+            titleMatch || artistMatch || cityMatch
+        }
     }
 
     private fun query(sql: String, args: Array<String>?): List<Concert> {

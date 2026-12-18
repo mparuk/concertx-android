@@ -119,6 +119,7 @@ class OtpActivity : AppCompatActivity() {
             SmsSender(this).sendOtp(user.phoneNumber, newCode)
             otpManager.recordResend(newCode)
             updateCooldown()
+            startExpiryCountdown()
             showToast(R.string.otp_resent)
         } catch (_: Exception) {
             showToast(R.string.error_sms_send_failed)

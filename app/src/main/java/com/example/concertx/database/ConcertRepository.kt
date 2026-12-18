@@ -124,20 +124,9 @@ class ConcertRepository(context: Context) {
                 searchKeyword, ignoreCase = true
             )
 
-            val cityMatch = when {
-                "jakarta".startsWith(searchKeyword, ignoreCase = true) ->
-                    concert.city.equals("Jakarta", true)
-
-                "jogjakarta".startsWith(searchKeyword, ignoreCase = true) ||
-                        "yogyakarta".startsWith(searchKeyword, ignoreCase = true) ->
-                    concert.city.equals("Jogjakarta", true) ||
-                            concert.city.equals("Yogyakarta", true)
-
-                "surabaya".startsWith(searchKeyword, ignoreCase = true) ->
-                    concert.city.equals("Surabaya", true)
-
-                else -> false
-            }
+            val cityMatch = concert.city.contains(searchKeyword, ignoreCase = true) ||
+                ("yogyakarta".contains(searchKeyword, ignoreCase = true) &&
+                    concert.city.equals("Jogjakarta", ignoreCase = true))
 
             titleMatch || artistMatch || cityMatch
         }

@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="110dp"
+    android:height="24dp"
+    android:viewportWidth="110"
+    android:viewportHeight="24">
+    <!-- Left dashed arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4,18 Q24,6 44,9"
+        android:strokeColor="#475569"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <!-- Right dashed arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M66,9 Q86,6 106,18"
+        android:strokeColor="#475569"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <!-- Music note -->
+    <path
+        android:fillColor="#111827"
+        android:pathData="M56,4v7.55c-0.44,-0.34 -0.99,-0.55 -1.6,-0.55 -1.44,0 -2.6,1.16 -2.6,2.6s1.16,2.6 2.6,2.6 2.6,-1.16 2.6,-2.6V7h3V4h-4z" />
+</vector>

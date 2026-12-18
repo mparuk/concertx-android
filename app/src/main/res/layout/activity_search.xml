@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FAF8FF">
+    android:background="@color/concertx_surface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -58,8 +58,8 @@
                 android:layout_marginStart="1dp"
                 android:background="@drawable/bg_auth_card"
                 android:hint="Search by title, artist, or city..."
-                android:textColor="#191B22"
-                android:textColorHint="#737784"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
                 android:textSize="13sp"
                 android:singleLine="true"
                 android:inputType="text"
@@ -73,7 +73,7 @@
                 android:gravity="center"
                 android:text="×"
                 android:textSize="22sp"
-                android:textColor="#737784"
+                android:textColor="@color/text_hint"
                 android:visibility="gone"
                 android:clickable="true"
                 android:focusable="true" />
@@ -102,7 +102,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Search Results"
-                android:textColor="#191B22"
+                android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -111,7 +111,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0 concerts"
-                android:textColor="#737784"
+                android:textColor="@color/text_hint"
                 android:textSize="12sp" />
 
         </LinearLayout>
@@ -146,7 +146,7 @@
                     android:background="@drawable/bg_search"
                     android:gravity="center"
                     android:text="⌕"
-                    android:textColor="#00327D"
+                    android:textColor="@color/concertx_primary"
                     android:textSize="38sp" />
 
                 <TextView
@@ -154,7 +154,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="No concerts found"
-                    android:textColor="#191B22"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -164,7 +164,7 @@
                     android:layout_marginTop="6dp"
                     android:gravity="center"
                     android:text="Try another concert title, artist, or city."
-                    android:textColor="#737784"
+                    android:textColor="@color/text_hint"
                     android:textSize="14sp" />
 
             </LinearLayout>

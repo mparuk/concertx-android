@@ -1,38 +1,297 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#EFF6FF">
-    <LinearLayout android:id="@+id/paymentHeader" android:layout_width="0dp" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:background="#0047AB"
-        app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
-        <TextView android:id="@+id/paymentBack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="‹" android:textColor="@android:color/white" android:textSize="30sp" />
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingStart="12dp" android:text="Payment" android:textColor="@android:color/white" android:textStyle="bold" />
-        <TextView android:id="@+id/countdownText" android:background="@drawable/bg_timer" android:paddingHorizontal="10dp" android:paddingVertical="5dp" android:text="15:00" android:textColor="#B42318" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-    </LinearLayout>
-    <ScrollView android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true" app:layout_constraintTop_toBottomOf="@id/paymentHeader" app:layout_constraintBottom_toTopOf="@id/paymentCompletedButton" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_white_card" android:orientation="vertical" android:padding="18dp">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Total Payment" android:textColor="#51627A" android:textSize="13sp" />
-                <TextView android:id="@+id/paymentOrderId" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:text="#TRX-00000000" android:textColor="#0047AB" android:textSize="12sp" />
-                <TextView android:id="@+id/paymentTotal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rp 0" android:textColor="#10233F" android:textSize="26sp" android:textStyle="bold" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/concertx_surface">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toTopOf="@id/paymentBottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Blue Gradient Header with Back & Countdown Pill -->
+            <LinearLayout
+                android:id="@+id/paymentHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_auth_header"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingTop="48dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="64dp">
+
+                <ImageButton
+                    android:id="@+id/paymentBack"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_theme_toggle"
+                    android:contentDescription="@string/back"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:text="Payment"
+                    android:textColor="@color/white"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/countdownText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_timer"
+                    android:drawableStart="@drawable/ic_timer"
+                    android:drawablePadding="6dp"
+                    android:drawableTint="#B42318"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="8dp"
+                    android:text="15:00"
+                    android:textColor="#B42318"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_white_card" android:orientation="vertical" android:padding="18dp">
-                <TextView android:id="@+id/paymentMethodTitle" style="@style/CheckoutSection" android:text="Payment Method" />
-                <TextView android:id="@+id/instructionLabel" style="@style/CheckoutText" android:layout_marginTop="8dp" android:text="Payment instructions" />
-                <LinearLayout android:id="@+id/virtualAccountPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Virtual Account Number" android:textColor="#0047AB" android:textStyle="bold" />
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="8dp">
-                        <TextView android:id="@+id/virtualAccountNumber" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="#F0F4FA" android:padding="12dp" android:text="88012 0812 3456 789" android:textColor="#10233F" />
-                        <Button android:id="@+id/copyAccountButton" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" android:backgroundTint="#0047AB" android:text="Copy" android:textColor="@android:color/white" />
+
+            <!-- Total Payment Card (Overlapping Header) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="-36dp"
+                android:background="@drawable/bg_white_card"
+                android:elevation="6dp"
+                android:orientation="vertical"
+                android:padding="22dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Total Payment"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/paymentOrderId"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="#TRX-00000000"
+                        android:textColor="@color/accent_blue"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/paymentTotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Rp 0"
+                    android:textColor="@color/text_primary"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Payment Instruction Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_white_card"
+                android:elevation="4dp"
+                android:orientation="vertical"
+                android:padding="22dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        style="@style/ProfileIconBox"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp">
+
+                        <ImageView
+                            style="@style/ProfileIcon"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="Payment method"
+                            android:src="@drawable/ic_ticket_filled" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/paymentMethodTitle"
+                            style="@style/CheckoutSection"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Payment Method"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:id="@+id/instructionLabel"
+                            style="@style/CheckoutText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="Payment instructions"
+                            android:textSize="13sp" />
                     </LinearLayout>
                 </LinearLayout>
-                <LinearLayout android:id="@+id/qrisPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:visibility="gone">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Scan QRIS to pay" android:textColor="#0047AB" android:textStyle="bold" />
-                    <ImageView android:id="@+id/qrisCode" android:layout_width="190dp" android:layout_height="190dp" android:layout_margin="12dp" android:contentDescription="QR code for this ConcertX order" android:padding="8dp" android:background="@drawable/bg_qris" />
+
+                <LinearLayout
+                    android:id="@+id/virtualAccountPanel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:text="Virtual Account Number"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_zone_inactive"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:id="@+id/virtualAccountNumber"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="monospace"
+                            android:text="88012 0812 3456 789"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/copyAccountButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/bg_buy_ticket_button"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="16dp"
+                            android:text="Copy"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="@null" />
+                    </LinearLayout>
                 </LinearLayout>
-                <TextView android:id="@+id/paymentInstructions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="#F7F9FC" android:padding="14dp" android:text="How to Pay" android:textColor="#334155" android:lineSpacingExtra="5dp" />
+
+                <LinearLayout
+                    android:id="@+id/qrisPanel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:text="Scan QRIS to pay"
+                        android:textColor="@color/accent_blue"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/qrisCode"
+                        android:layout_width="220dp"
+                        android:layout_height="220dp"
+                        android:layout_margin="16dp"
+                        android:background="@drawable/bg_qris"
+                        android:contentDescription="QR code for this ConcertX order"
+                        android:padding="10dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/paymentInstructions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_zone_inactive"
+                    android:lineSpacingExtra="6dp"
+                    android:padding="16dp"
+                    android:text="How to Pay"
+                    android:textColor="@color/concertx_on_surface_variant"
+                    android:textSize="14sp" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
-    <Button android:id="@+id/paymentCompletedButton" android:layout_width="0dp" android:layout_height="54dp" android:layout_margin="12dp" android:backgroundTint="#0047AB" android:text="Confirm Payment Completed" android:textColor="@android:color/white"
-        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Bottom Confirm Button Bar -->
+    <FrameLayout
+        android:id="@+id/paymentBottomBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/card_elevated"
+        android:elevation="12dp"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/paymentCompletedButton"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_buy_ticket_button"
+            android:text="Confirm Payment Completed"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+    </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -31,7 +31,8 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvGreeting"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif"
                     android:text="Hello! 👋"
@@ -100,7 +101,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Jakarta"
-                        android:textColor="#191B22"
+                        android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:background="@drawable/bg_auth_card"
                         android:paddingHorizontal="18dp"
@@ -112,7 +113,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Jogjakarta"
-                        android:textColor="#191B22"
+                        android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:background="@drawable/bg_auth_card"
                         android:paddingHorizontal="18dp"
@@ -124,7 +125,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Surabaya"
-                        android:textColor="#191B22"
+                        android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:background="@drawable/bg_auth_card"
                         android:paddingHorizontal="18dp"
@@ -213,7 +214,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Upcoming Concerts"
-                    android:textColor="#191B22"
+                    android:textColor="@color/text_primary"
                     android:textSize="19sp"
                     android:textStyle="bold" />
 
@@ -222,7 +223,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0 Shows"
-                    android:textColor="#0047AB"
+                    android:textColor="@color/accent_blue"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -243,7 +244,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="No concerts found"
-                android:textColor="#737784"
+                android:textColor="@color/text_hint"
                 android:textSize="14sp"
                 android:gravity="center"
                 android:padding="24dp"

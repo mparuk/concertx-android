@@ -1,6 +1,8 @@
 package com.example.concertx.fragment
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
@@ -16,6 +18,7 @@ import java.text.NumberFormat
 import java.util.Date
 import java.util.Locale
 import android.content.Intent
+import com.example.concertx.ConcertDetailActivity
 import com.example.concertx.ui.SearchActivity
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
@@ -35,6 +38,43 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private lateinit var featuredConcertInfo: TextView
 
     private var selectedFeaturedConcert: Concert? = null
+
+    private lateinit var tvGreeting: TextView
+    private val greetingHandler = Handler(Looper.getMainLooper())
+    private val greetings = listOf(
+        "Hello! 👋",
+        "Halo! 👋",
+        "こんにちは! 👋",
+        "안녕하세요! 👋",
+        "你好! 👋",
+        "¡Hola! 👋",
+        "Bonjour! 👋",
+        "Ciao! 👋",
+        "Hallo! 👋",
+    )
+    private var greetingIndex = 0
+    private val greetingRunnable = object : Runnable {
+        override fun run() {
+            if (!isAdded) return
+            greetingIndex = (greetingIndex + 1) % greetings.size
+            tvGreeting.animate()
+                .alpha(0f)
+                .translationY(-14f)
+                .setDuration(220L)
+                .withEndAction {
+                    if (!isAdded) return@withEndAction
+                    tvGreeting.text = greetings[greetingIndex]
+                    tvGreeting.translationY = 14f
+                    tvGreeting.animate()
+                        .alpha(1f)
+                        .translationY(0f)
+                        .setDuration(260L)
+                        .start()
+                }
+                .start()
+            greetingHandler.postDelayed(this, 2500L)
+        }
+    }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -48,17 +88,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         featuredConcertDate = view.findViewById(R.id.featuredConcertDate)
         featuredConcertTitle = view.findViewById(R.id.featuredConcertTitle)
         featuredConcertInfo = view.findViewById(R.id.featuredConcertInfo)
+        tvGreeting = view.findViewById(R.id.tvGreeting)
+        greetingHandler.postDelayed(greetingRunnable, 2500L)
 
         view.findViewById<View>(R.id.homeSearchButton).setOnClickListener {
             startActivity(Intent(requireContext(), SearchActivity::class.java))
         }
 
         concertAdapter = ConcertAdapter(emptyList()) { concert ->
-            Toast.makeText(
-                requireContext(),
-                "Selected: ${concert.title}",
-                Toast.LENGTH_SHORT
-            ).show()
+            openConcertDetail(concert)
         }
 
         concertRecyclerView.layoutManager =
@@ -69,11 +107,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         featuredBanner.setOnClickListener {
             selectedFeaturedConcert?.let { concert ->
-                Toast.makeText(
-                    requireContext(),
-                    "Selected: ${concert.title}",
-                    Toast.LENGTH_SHORT
-                ).show()
+                openConcertDetail(concert)
             }
         }
 
@@ -168,7 +202,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         filters.forEach { filter ->
             filter?.setBackgroundResource(R.drawable.bg_auth_card)
-            filter?.setTextColor(android.graphics.Color.BLACK)
+            filter?.setTextColor(
+                androidx.core.content.ContextCompat.getColor(requireContext(), R.color.text_primary),
+            )
         }
 
         selectedFilter.setBackgroundResource(R.drawable.bg_home_bluecard)
@@ -206,6 +242,20 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     "Starting from Rp $formattedPrice"
 
         featuredBanner.visibility = View.VISIBLE
+    }
+
+    override fun onDestroyView() {
+        greetingHandler.removeCallbacks(greetingRunnable)
+        tvGreeting.animate().cancel()
+        super.onDestroyView()
+    }
+
+    private fun openConcertDetail(concert: Concert) {
+        startActivity(
+            Intent(requireContext(), ConcertDetailActivity::class.java).apply {
+                putExtra(ConcertDetailActivity.EXTRA_CONCERT_ID, concert.concertId)
+            },
+        )
     }
 
 

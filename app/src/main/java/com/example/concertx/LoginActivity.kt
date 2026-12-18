@@ -16,6 +16,7 @@ import com.example.concertx.auth.SmsSender
 import com.example.concertx.database.DatabaseHelper
 import com.example.concertx.databinding.ActivityLoginBinding
 import com.example.concertx.ui.AuthUi
+import com.example.concertx.utils.ThemeManager
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
@@ -30,6 +31,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeManager.applyTheme(this)
         super.onCreate(savedInstanceState)
         sessionManager = SessionManager(this)
         if (sessionManager.isLoggedIn()) {
@@ -39,13 +41,14 @@ class LoginActivity : AppCompatActivity() {
 
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        val repoTest = com.example.concertx.database.ConcertRepository(this)
-        repoTest.ensureConcerts { ok ->
-            android.util.Log.d("CONCERTX", "fetch ok=$ok count=${repoTest.count()}")
-            repoTest.getAll().forEach { android.util.Log.d("CONCERTX", "${it.concertId} ${it.title}") }
+        AuthUi.configureEdgeToEdge(window, binding.root, binding.loginHeader, 16)
+        updateThemeToggleIcon()
+        binding.themeToggleButton.setOnClickListener {
+            ThemeManager.toggleTheme(this)
+            updateThemeToggleIcon()
         }
-        AuthUi.configureEdgeToEdge(window, binding.root, binding.loginHeader, 56)
         database = DatabaseHelper(this)
+        database.seedDummyConcertIfEmpty()
         binding.loginButton.setOnClickListener { login() }
         binding.registerLink.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
@@ -54,6 +57,13 @@ class LoginActivity : AppCompatActivity() {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
         binding.passwordVisibilityButton.setOnClickListener { togglePasswordVisibility() }
+    }
+
+    private fun updateThemeToggleIcon() {
+        val isDark = ThemeManager.isDarkMode(this)
+        binding.themeToggleButton.setImageResource(
+            if (isDark) R.drawable.ic_sun else R.drawable.ic_moon,
+        )
     }
 
     private fun togglePasswordVisibility() {

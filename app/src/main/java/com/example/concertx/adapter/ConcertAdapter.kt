@@ -23,6 +23,9 @@ class ConcertAdapter(
     class ConcertViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
 
+        val concertImageBg: ImageView =
+            itemView.findViewById(R.id.concertImageBg)
+
         val concertImage: ImageView =
             itemView.findViewById(R.id.concertImage)
 
@@ -74,7 +77,10 @@ class ConcertAdapter(
 
         holder.concertStock.text = "${concert.stock} tickets left"
 
-        val imageName = concert.image.trim().lowercase()
+        val imageName = concert.image.trim()
+            .substringAfterLast('/')
+            .substringBeforeLast('.')
+            .lowercase(Locale.ROOT)
 
         val imageId = holder.itemView.context.resources.getIdentifier(
             imageName,
@@ -83,21 +89,11 @@ class ConcertAdapter(
         )
 
         if (imageId != 0) {
+            holder.concertImageBg.setImageResource(imageId)
             holder.concertImage.setImageResource(imageId)
-
-            val drawable = holder.concertImage.drawable
-            if (drawable is BitmapDrawable) {
-                Palette.from(drawable.bitmap).generate { palette ->
-                    val dominantColor = palette?.getDominantColor(
-                        android.graphics.Color.DKGRAY
-                    ) ?: android.graphics.Color.DKGRAY
-
-                    holder.concertImage.setBackgroundColor(dominantColor)
-                }
-            }
         } else {
+            holder.concertImageBg.setImageResource(android.R.drawable.ic_menu_gallery)
             holder.concertImage.setImageResource(android.R.drawable.ic_menu_gallery)
-            holder.concertImage.setBackgroundColor(android.graphics.Color.DKGRAY)
         }
 
         holder.itemView.setOnClickListener {

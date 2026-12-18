@@ -1,209 +1,351 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/registerRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/concertx_surface"
-    android:clipToPadding="false"
-    android:fillViewport="true">
+    android:background="@drawable/bg_login_gradient">
+
+    <!-- Decorative 3D Translucent Floating Orbs -->
+    <View
+        android:layout_width="156dp"
+        android:layout_height="156dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-36dp"
+        android:layout_marginEnd="-40dp"
+        android:background="@drawable/bg_orb_top" />
+
+    <View
+        android:layout_width="108dp"
+        android:layout_height="108dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="-44dp"
+        android:layout_marginTop="170dp"
+        android:background="@drawable/bg_orb_top" />
+
+    <View
+        android:layout_width="148dp"
+        android:layout_height="148dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="-40dp"
+        android:layout_marginBottom="-40dp"
+        android:background="@drawable/bg_orb_bottom" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <LinearLayout
-            android:id="@+id/registerHeader"
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_auth_header"
-            android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="40dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="64dp">
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:fillViewport="true">
 
-            <ImageButton
-                android:id="@+id/registerBackButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/bg_auth_back"
-                android:contentDescription="@string/register_title_back"
-                android:padding="8dp"
-                android:src="@drawable/ic_arrow_back"
-                android:tint="@color/white" />
-
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:fontFamily="sans-serif"
-                android:text="@string/register_title"
-                android:textColor="@color/white"
-                android:textSize="28sp"
-                android:textStyle="bold" />
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFamily="sans-serif"
-                android:text="@string/register_header_subtitle"
-                android:textColor="@color/white"
-                android:textSize="14sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="-40dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/bg_auth_card"
-            android:elevation="8dp"
-            android:orientation="vertical"
-            android:padding="24dp">
-
-            <TextView
-                style="@style/AuthFieldLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:text="@string/username" />
-            <EditText
-                android:id="@+id/usernameInput"
-                style="@style/AuthInput"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:autofillHints="username"
-                android:background="@drawable/bg_auth_field"
-                android:hint="@string/username_hint_register"
-                android:inputType="textPersonName"
-                android:paddingHorizontal="16dp" />
-
-            <TextView
-                style="@style/AuthFieldLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="6dp"
-                android:text="@string/password" />
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp">
-                <EditText
-                    android:id="@+id/passwordInput"
-                    style="@style/AuthInput"
+                <!-- Header container (status bar top inset applied here) -->
+                <FrameLayout
+                    android:id="@+id/registerHeader"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:autofillHints="newPassword"
-                    android:background="@drawable/bg_auth_field"
-                    android:hint="@string/password_hint_register"
-                    android:inputType="textPassword"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="52dp" />
-                <ImageButton
-                    android:id="@+id/passwordVisibilityButton"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:layout_gravity="end|center_vertical"
-                    android:layout_marginEnd="8dp"
-                    android:background="@android:color/transparent"
-                    android:contentDescription="@string/show_password"
-                    android:padding="6dp"
-                    android:src="@drawable/ic_visibility"
-                    android:tint="@color/concertx_on_surface_variant" />
-            </FrameLayout>
+                    android:layout_height="wrap_content"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp">
 
-            <TextView
-                style="@style/AuthFieldLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="6dp"
-                android:text="@string/email" />
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp">
-                <EditText
-                    android:id="@+id/emailInput"
-                    style="@style/AuthInput"
+                    <ImageButton
+                        android:id="@+id/registerBackButton"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="top|start"
+                        android:background="@drawable/bg_theme_toggle"
+                        android:contentDescription="@string/back"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_arrow_back"
+                        app:tint="@color/white" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="52dp"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif"
+                            android:text="@string/register_title"
+                            android:textColor="@color/white"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="sans-serif"
+                            android:text="@string/register_header_subtitle"
+                            android:textColor="#E2ECFF"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </FrameLayout>
+
+                <!-- Spacer to push Register Card down like reference -->
+                <Space
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:autofillHints="emailAddress"
-                    android:background="@drawable/bg_auth_field"
-                    android:hint="@string/email_hint_register"
-                    android:inputType="textEmailAddress"
-                    android:paddingStart="48dp"
-                    android:paddingEnd="16dp" />
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="16dp"
-                    android:contentDescription="@string/email_icon_description"
-                    android:src="@drawable/ic_mail"
-                    android:tint="@color/concertx_on_surface_variant" />
-            </FrameLayout>
+                    android:layout_height="44dp" />
 
-            <TextView
-                style="@style/AuthFieldLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="6dp"
-                android:text="@string/phone_number" />
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp">
-                <EditText
-                    android:id="@+id/phoneInput"
-                    style="@style/AuthInput"
+                <!-- Neumorphic Glass Register Card -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:autofillHints="phone"
-                    android:background="@drawable/bg_auth_field"
-                    android:hint="@string/phone_hint_register"
-                    android:inputType="phone"
-                    android:paddingStart="48dp"
-                    android:paddingEnd="16dp" />
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="16dp"
-                    android:contentDescription="@string/phone_icon_description"
-                    android:src="@drawable/ic_call"
-                    android:tint="@color/concertx_on_surface_variant" />
-            </FrameLayout>
-            <TextView
-                style="@style/AuthHelperText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/phone_otp_help" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    android:background="@drawable/bg_neumorphic_card"
+                    android:elevation="12dp"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="22dp"
+                    android:paddingTop="28dp"
+                    android:paddingBottom="28dp">
 
-            <Button
-                android:id="@+id/registerButton"
-                style="@style/AuthPrimaryButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                app:backgroundTint="@null"
-                android:text="@string/register" />
-        </LinearLayout>
+                    <!-- Username -->
+                    <TextView
+                        style="@style/AuthFieldLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/username"
+                        android:textColor="@color/accent_blue" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_neumorphic_input"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@string/username"
+                            android:src="@drawable/ic_person_input" />
+
+                        <EditText
+                            android:id="@+id/usernameInput"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:autofillHints="username"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/username_hint_register"
+                            android:inputType="textPersonName"
+                            android:singleLine="true"
+                            android:textColor="@color/text_primary"
+                            android:textColorHint="@color/text_hint"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- Password -->
+                    <TextView
+                        style="@style/AuthFieldLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/password"
+                        android:textColor="@color/accent_blue" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_neumorphic_input"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="8dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@string/password"
+                            android:src="@drawable/ic_lock_input" />
+
+                        <EditText
+                            android:id="@+id/passwordInput"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:autofillHints="password"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/password_hint_register"
+                            android:inputType="textPassword"
+                            android:singleLine="true"
+                            android:textColor="@color/text_primary"
+                            android:textColorHint="@color/text_hint"
+                            android:textSize="14sp" />
+
+                        <ImageButton
+                            android:id="@+id/passwordVisibilityButton"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@android:color/transparent"
+                            android:contentDescription="@string/show_password"
+                            android:padding="6dp"
+                            android:src="@drawable/ic_visibility"
+                            app:tint="@color/text_hint" />
+                    </LinearLayout>
+
+                    <!-- Email -->
+                    <TextView
+                        style="@style/AuthFieldLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/email"
+                        android:textColor="@color/accent_blue" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_neumorphic_input"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@string/email_icon_description"
+                            android:src="@drawable/ic_mail"
+                            app:tint="@color/accent_blue" />
+
+                        <EditText
+                            android:id="@+id/emailInput"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:autofillHints="emailAddress"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/email_hint_register"
+                            android:inputType="textEmailAddress"
+                            android:singleLine="true"
+                            android:textColor="@color/text_primary"
+                            android:textColorHint="@color/text_hint"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- Phone Number -->
+                    <TextView
+                        style="@style/AuthFieldLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/phone_number"
+                        android:textColor="@color/accent_blue" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_neumorphic_input"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@string/phone_icon_description"
+                            android:src="@drawable/ic_call"
+                            app:tint="@color/accent_blue" />
+
+                        <EditText
+                            android:id="@+id/phoneInput"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:autofillHints="phone"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/phone_hint_register"
+                            android:inputType="phone"
+                            android:singleLine="true"
+                            android:textColor="@color/text_primary"
+                            android:textColorHint="@color/text_hint"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/AuthHelperText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/phone_otp_help"
+                        android:textColor="@color/text_secondary" />
+
+                    <!-- Pill Gradient Register Button with Right Arrow Circle -->
+                    <FrameLayout
+                        android:id="@+id/registerButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="24dp"
+                        android:background="@drawable/bg_login_pill_button"
+                        android:clickable="true"
+                        android:elevation="6dp"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/register"
+                            android:textColor="@color/white"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="end|center_vertical"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/bg_arrow_circle">
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/register"
+                                android:src="@drawable/ic_arrow_right" />
+                        </FrameLayout>
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
 
         <TextView
             android:id="@+id/loginLink"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="20dp"
             android:gravity="center"
-            android:padding="8dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="18dp"
             android:text="@string/login_prompt"
-            android:textColor="@color/concertx_on_surface_variant"
+            android:textColor="@color/text_secondary"
             android:textSize="14sp" />
     </LinearLayout>
-</ScrollView>
+</FrameLayout>

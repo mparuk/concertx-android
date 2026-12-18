@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="52dp"
+    android:height="52dp"
+    android:viewportWidth="52"
+    android:viewportHeight="52">
+    <path android:pathData="M14,2 L38,2 A12,12 0 0,1 50,14 L50,38 A12,12 0 0,1 38,50 L14,50 A12,12 0 0,1 2,38 L2,14 A12,12 0 0,1 14,2 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="50"
+                android:endY="50"
+                android:startX="2"
+                android:startY="2"
+                android:type="linear">
+                <item android:color="#2E86FF" android:offset="0.0" />
+                <item android:color="#0038A8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Stylized X -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M15,14 L37,38 M37,14 L15,38"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+    <!-- Soundwave bars -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,26 L12,26 M16,22 L16,30 M20,19 L20,33 M24,23 L24,29 M28,21 L28,31 M32,23 L32,29 M36,20 L36,32 M40,25 L40,27"
+        android:strokeColor="#8CE0FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>

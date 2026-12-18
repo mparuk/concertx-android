@@ -89,4 +89,5 @@ TODO: diganti oleh Anggota 2</string>
     <string name="resend_code_cooldown_attempts">Resend Code (%1$ds) • %2$d attempts remaining</string>
     <string name="resend_code_with_attempts">Resend Code • %1$d attempts remaining</string>
     <string name="profile_initials_empty">?</string>
+    <string name="back">Back</string>
 </resources>

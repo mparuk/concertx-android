@@ -1,5 +1,6 @@
 package com.example.concertx.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -10,6 +11,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.concertx.ConcertDetailActivity
 import com.example.concertx.R
 import com.example.concertx.adapter.ConcertAdapter
 import com.example.concertx.database.ConcertRepository
@@ -38,6 +40,11 @@ class SearchActivity : AppCompatActivity() {
         searchEmptyState = findViewById(R.id.searchEmptyState)
 
         searchAdapter = ConcertAdapter(emptyList()) { concert ->
+            startActivity(
+                Intent(this, ConcertDetailActivity::class.java).apply {
+                    putExtra(ConcertDetailActivity.EXTRA_CONCERT_ID, concert.concertId)
+                },
+            )
         }
 
         searchRecyclerView.layoutManager = LinearLayoutManager(this)

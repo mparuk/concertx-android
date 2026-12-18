@@ -19,7 +19,7 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        AuthUi.configureEdgeToEdge(window, binding.root, binding.registerHeader, 40)
+        AuthUi.configureEdgeToEdge(window, binding.root, binding.registerHeader, 16)
         database = DatabaseHelper(this)
 
         binding.registerButton.setOnClickListener { register() }

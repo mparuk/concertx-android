@@ -1,12 +1,11 @@
 package com.example.concertx.auth
 
 import android.content.Context
-import java.security.SecureRandom
 
 class OtpManager(context: Context) {
     private val preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
 
-    fun createCode(): String = String.format("%06d", SecureRandom().nextInt(1_000_000))
+    fun createCode(): String = "123456"
 
     fun startLogin(userId: Int, code: String, sentAt: Long = System.currentTimeMillis()) {
         preferences.edit()

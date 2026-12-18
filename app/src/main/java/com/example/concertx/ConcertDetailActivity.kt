@@ -51,11 +51,12 @@ class ConcertDetailActivity : AppCompatActivity(), OnMapReadyCallback {
 
     private fun showConcert(item: Concert) {
         binding.concertTitle.text = item.title
-        binding.concertArtist.text = item.artist
-        binding.concertVenue.text = "Venue: ${item.venue}"
-        binding.concertCity.text = "City: ${item.city}"
-        binding.concertDate.text = "Date: ${item.date}"
-        binding.concertPrice.text = "Price: ${formatRupiah(item.price)} / ticket"
+        binding.concertArtist.text = "${item.artist} · Live in ${item.city}"
+        binding.concertVenue.text = item.venue
+        binding.concertCity.text = item.city
+        binding.concertLocationCity.text = item.city
+        binding.concertDate.text = item.date
+        binding.concertPrice.text = "${formatRupiah(item.price)} / ticket"
         binding.concertStock.text = "${item.stock} tickets left"
         binding.concertDescription.text = item.description
 

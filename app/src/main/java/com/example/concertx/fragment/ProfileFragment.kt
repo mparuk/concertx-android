@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import com.example.concertx.EditProfileActivity
 import com.example.concertx.LoginActivity
 import com.example.concertx.R
 import com.example.concertx.auth.SessionManager
@@ -14,6 +15,7 @@ import com.example.concertx.database.DatabaseHelper
 import com.example.concertx.databinding.FragmentProfileBinding
 import com.example.concertx.databinding.DialogLogoutBinding
 import com.example.concertx.ui.AuthUi
+import com.example.concertx.utils.ThemeManager
 import java.util.Locale
 
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
@@ -25,20 +27,17 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         _binding = FragmentProfileBinding.bind(view)
         AuthUi.applyHeaderTopInset(binding.profileHeader, 40)
         val sessionManager = SessionManager(requireContext())
-        val user = DatabaseHelper(requireContext()).getUserById(sessionManager.getLoggedInUserId())
+        loadProfile(sessionManager)
 
-        if (user == null) {
-            binding.profileUsername.setText(R.string.error_user_not_found)
-            binding.profileInitials.setText(R.string.profile_initials_empty)
-            binding.profileUsernameInfo.setText(R.string.profile_initials_empty)
-            binding.profileEmail.text = ""
-            binding.profilePhone.text = ""
-        } else {
-            binding.profileUsername.text = user.username
-            binding.profileUsernameInfo.text = user.username
-            binding.profileInitials.text = user.username.take(2).uppercase(Locale.ROOT)
-            binding.profileEmail.text = user.email
-            binding.profilePhone.text = user.phoneNumber
+        binding.editProfileButton.setOnClickListener {
+            startActivity(Intent(requireContext(), EditProfileActivity::class.java))
+        }
+
+        binding.darkModeSwitch.isChecked = ThemeManager.isDarkMode(requireContext())
+        binding.darkModeSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked != ThemeManager.isDarkMode(requireContext())) {
+                ThemeManager.setDarkMode(requireContext(), isChecked)
+            }
         }
 
         binding.logoutButton.setOnClickListener {
@@ -59,6 +58,30 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                 }
             dialog.show()
             dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (_binding != null) {
+            loadProfile(SessionManager(requireContext()))
+        }
+    }
+
+    private fun loadProfile(sessionManager: SessionManager) {
+        val user = DatabaseHelper(requireContext()).getUserById(sessionManager.getLoggedInUserId())
+        if (user == null) {
+            binding.profileUsername.setText(R.string.error_user_not_found)
+            binding.profileInitials.setText(R.string.profile_initials_empty)
+            binding.profileUsernameInfo.setText(R.string.profile_initials_empty)
+            binding.profileEmail.text = ""
+            binding.profilePhone.text = ""
+        } else {
+            binding.profileUsername.text = user.username
+            binding.profileUsernameInfo.text = user.username
+            binding.profileInitials.text = user.username.take(2).uppercase(Locale.ROOT)
+            binding.profileEmail.text = user.email
+            binding.profilePhone.text = user.phoneNumber
         }
     }
 

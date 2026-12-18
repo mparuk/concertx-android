@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="28dp" android:clipChildren="false">
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_gravity="center" android:background="@drawable/bg_ticket_dashes" />
+    <View android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="start|center_vertical" android:translationX="-12dp" android:background="@drawable/bg_ticket_notch" />
+    <View android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="end|center_vertical" android:translationX="12dp" android:background="@drawable/bg_ticket_notch" />
+</FrameLayout>

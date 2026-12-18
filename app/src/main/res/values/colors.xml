@@ -18,4 +18,51 @@
     <color name="concertx_on_success_container">#065F46</color>
     <color name="concertx_outline_variant_40">#66C3C6D5</color>
     <color name="concertx_white_15">#26FFFFFF</color>
+
+    <!-- Neumorphic Glass & Global Light Tokens -->
+    <color name="bg_gradient_top">#002F87</color>
+    <color name="bg_gradient_mid">#0052CC</color>
+    <color name="bg_gradient_bottom">#EAF1FF</color>
+
+    <color name="orb_top_center">#8068A5FF</color>
+    <color name="orb_top_edge">#14002F87</color>
+    <color name="orb_bottom_center">#CCFFFFFF</color>
+    <color name="orb_bottom_edge">#26C8DCFF</color>
+    <color name="orb_stroke">#66FFFFFF</color>
+
+    <color name="card_surface">#F2F7FAFF</color>
+    <color name="card_stroke">#FFFFFF</color>
+    <color name="card_elevated">#FFFFFF</color>
+
+    <color name="input_surface">#FFFFFF</color>
+    <color name="input_stroke">#DCE7FA</color>
+
+    <color name="text_primary">#0B1B3B</color>
+    <color name="text_secondary">#5A6E8C</color>
+    <color name="text_hint">#7B8EA8</color>
+    <color name="accent_blue">#1D63FF</color>
+
+    <color name="btn_gradient_start">#1D63FF</color>
+    <color name="btn_gradient_end">#0038A8</color>
+
+    <color name="toggle_bg">#2EFFFFFF</color>
+    <color name="toggle_stroke">#55FFFFFF</color>
+    <color name="badge_glass_bg">#E6FFFFFF</color>
+    <color name="badge_glass_stroke">#FFFFFF</color>
+
+    <color name="divider_color">#E7E7F0</color>
+    <color name="bottom_nav_bg">#FFFFFF</color>
+    <color name="soft_blue_pill">#EEF4FF</color>
+    <color name="soft_green_pill">#DCFCE7</color>
+    <color name="soft_green_text">#15803D</color>
+
+    <!-- Semantic UI Tokens (Light) -->
+    <color name="bg_screen">#F8F7FC</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="surface_subtle">#F3F4F6</color>
+    <color name="border_subtle">#E2E8F0</color>
+    <color name="badge_paid_bg">#E6F7EE</color>
+    <color name="badge_paid_text">#15803D</color>
+    <color name="btn_cancel_bg">#FEE2E2</color>
+    <color name="btn_cancel_text">#DC2626</color>
 </resources>

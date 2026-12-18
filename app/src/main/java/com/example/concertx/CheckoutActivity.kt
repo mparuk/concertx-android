@@ -25,6 +25,7 @@ class CheckoutActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityCheckoutBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        com.example.concertx.ui.AuthUi.configureEdgeToEdge(window, binding.root, binding.checkoutHeader, 48)
         if (quantity <= 0) { finish(); return }
 
         val db = DatabaseHelper(this)
@@ -46,13 +47,14 @@ class CheckoutActivity : AppCompatActivity() {
         binding.checkoutVenueDate.text = "${concert.venue}, ${concert.city} · ${concert.date}"
         binding.checkoutQuantityZone.text = "$quantity ${if (quantity == 1) "Ticket" else "Tickets"} · $zone"
         posterId(concert.image)?.let(binding.checkoutPoster::setImageResource)
-        binding.attendeeName.text = "Name: ${attendee.username}"
-        binding.attendeeEmail.text = "Email: ${attendee.email}"
-        binding.attendeePhone.text = "Phone Number: ${attendee.phoneNumber}"
+        binding.attendeeName.text = attendee.username
+        binding.attendeeEmail.text = attendee.email
+        binding.attendeePhone.text = attendee.phoneNumber
         val total = concert.price.toLong() * quantity
-        binding.ticketBreakdown.text = "Ticket Price ($quantity × ${formatRupiah(concert.price)})     ${formatRupiah(total)}"
-        binding.serviceFee.text = "Service Fee     ${formatRupiah(0)}"
-        binding.checkoutTotal.text = "Total Payment     ${formatRupiah(total)}"
+        binding.ticketBreakdown.text = "Ticket Price ($quantity × ${formatRupiah(concert.price)})"
+        binding.ticketBreakdownAmount.text = formatRupiah(total)
+        binding.serviceFee.text = "Service Fee"
+        binding.checkoutTotal.text = formatRupiah(total)
         binding.bottomTotal.text = "Total Amount\n${formatRupiah(total)}"
     }
 

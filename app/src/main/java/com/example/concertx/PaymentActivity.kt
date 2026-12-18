@@ -31,11 +31,18 @@ class PaymentActivity : AppCompatActivity() {
     private val userId get() = intent.getIntExtra(CheckoutActivity.EXTRA_USER_ID, 1)
     private val zone get() = intent.getStringExtra(ConcertDetailActivity.EXTRA_SELECTED_ZONE).orEmpty()
     private val method get() = intent.getStringExtra(CheckoutActivity.EXTRA_PAYMENT_METHOD) ?: CheckoutActivity.METHOD_GOPAY
+    private val isUpdateMode get() = intent.getBooleanExtra(EXTRA_IS_UPDATE_MODE, false)
+    private val updateTransactionId get() = intent.getIntExtra(EXTRA_UPDATE_TRANSACTION_ID, -1)
+    private val newQuantity get() = intent.getIntExtra(EXTRA_NEW_QUANTITY, 1)
+    private val additionalQty get() = intent.getIntExtra(EXTRA_ADDITIONAL_QTY, 1)
+    private val updateTotalPrice get() = intent.getLongExtra(EXTRA_TOTAL_PRICE, 0L)
+    private val updateConcertTitle get() = intent.getStringExtra(EXTRA_CONCERT_TITLE).orEmpty()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityPaymentBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        com.example.concertx.ui.AuthUi.configureEdgeToEdge(window, binding.root, binding.paymentHeader, 48)
         dbHelper = DatabaseHelper(this)
         concert = dbHelper.getConcertById(concertId) ?: run {
             Toast.makeText(this, "Concert not found", Toast.LENGTH_SHORT).show(); finish(); return
@@ -49,22 +56,28 @@ class PaymentActivity : AppCompatActivity() {
     }
 
     private fun showPaymentDetails() {
-        val total = concert.price.toLong() * quantity
+        val total = if (isUpdateMode) updateTotalPrice else concert.price.toLong() * quantity
+        val displayQty = if (isUpdateMode) additionalQty else quantity
         binding.paymentOrderId.text = orderId
         binding.paymentTotal.text = formatRupiah(total)
-        binding.paymentMethodTitle.text = method
-        val account = "88012${userId.toString().padStart(4, '0')}${concertId.toString().padStart(4, '0')}${quantity.toString().padStart(3, '0')}"
+        binding.paymentMethodTitle.text = if (isUpdateMode) "Additional Payment · $method" else method
+        val account = "88012${userId.toString().padStart(4, '0')}${concertId.toString().padStart(4, '0')}${displayQty.toString().padStart(3, '0')}"
         binding.virtualAccountNumber.text = account.chunked(4).joinToString(" ")
-        when (method) {
-            CheckoutActivity.METHOD_BCA -> {
+        when {
+            isUpdateMode -> {
+                val title = updateConcertTitle.ifBlank { concert.title }
+                binding.instructionLabel.text = "Additional Payment for $additionalQty ticket(s) · $title"
+                binding.paymentInstructions.text = "How to Pay\n\n1. Open $method or your supported e-wallet / m-Banking app.\n2. Pay ${formatRupiah(total)} for $additionalQty additional ticket(s).\n3. Tap Confirm Payment Completed to update your ticket quantity to $newQuantity."
+            }
+            method == CheckoutActivity.METHOD_BCA -> {
                 binding.virtualAccountPanel.visibility = android.view.View.VISIBLE
                 binding.instructionLabel.text = "Automatic verification · BCA Virtual Account"
                 binding.paymentInstructions.text = "How to Pay\n\n1. Open m-Banking or an ATM and choose m-Transfer.\n2. Enter the Virtual Account number above.\n3. Check the amount and complete your payment."
             }
-            CheckoutActivity.METHOD_QRIS -> {
+            method == CheckoutActivity.METHOD_QRIS -> {
                 binding.qrisPanel.visibility = android.view.View.VISIBLE
                 binding.instructionLabel.text = "QRIS order code · Demo"
-                binding.qrisCode.setImageBitmap(createQr("ConcertX|$orderId|${formatRupiah(total)}|$quantity"))
+                binding.qrisCode.setImageBitmap(createQr("ConcertX|$orderId|${formatRupiah(total)}|$displayQty"))
                 binding.paymentInstructions.text = "QR code order ini hanya untuk identifikasi pesanan pada demo lokal dan belum dapat dipindai sebagai QR pembayaran bank atau e-wallet. Konfirmasi pembayaran di layar ini mensimulasikan pembayaran berhasil."
             }
             else -> {
@@ -106,6 +119,27 @@ class PaymentActivity : AppCompatActivity() {
     }
 
     private fun completePayment() {
+        if (isUpdateMode) {
+            if (updateTransactionId <= 0 || newQuantity <= 0) {
+                Toast.makeText(this, "Invalid ticket update data", Toast.LENGTH_SHORT).show()
+                return
+            }
+            val updated = dbHelper.updateTransactionQuantity(updateTransactionId, newQuantity)
+            if (!updated) {
+                Toast.makeText(this, "Failed to update ticket quantity", Toast.LENGTH_SHORT).show()
+                return
+            }
+            timer?.cancel()
+            binding.paymentCompletedButton.isEnabled = false
+            Toast.makeText(
+                this,
+                "Additional payment successful! Ticket updated to $newQuantity tickets.",
+                Toast.LENGTH_SHORT,
+            ).show()
+            finish()
+            return
+        }
+
         if (transactionId != -1L) return
         if (quantity <= 0) {
             Toast.makeText(this, "Invalid ticket quantity", Toast.LENGTH_SHORT).show(); return
@@ -122,7 +156,8 @@ class PaymentActivity : AppCompatActivity() {
         timer?.cancel()
         binding.paymentCompletedButton.isEnabled = false
         Toast.makeText(this, "Ticket purchased successfully!", Toast.LENGTH_SHORT).show()
-        showSuccessDialog()
+        startActivity(Intent(this, PaymentSuccessActivity::class.java).apply { putOrderExtras() })
+        finish()
     }
 
     private fun showSuccessDialog() {
@@ -162,6 +197,12 @@ class PaymentActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_ORDER_ID = "ORDER_ID"
         const val EXTRA_TRANSACTION_ID = "TRANSACTION_ID"
+        const val EXTRA_IS_UPDATE_MODE = "isUpdateMode"
+        const val EXTRA_UPDATE_TRANSACTION_ID = "transactionId"
+        const val EXTRA_CONCERT_TITLE = "concertTitle"
+        const val EXTRA_NEW_QUANTITY = "newQuantity"
+        const val EXTRA_ADDITIONAL_QTY = "additionalQty"
+        const val EXTRA_TOTAL_PRICE = "totalPrice"
         private const val PAYMENT_WINDOW_MS = 15 * 60 * 1_000L
     }
 }

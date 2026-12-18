@@ -5,6 +5,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.example.concertx.model.Concert
+import com.example.concertx.model.TransactionItem
 import com.example.concertx.model.User
 
 class DatabaseHelper(context: Context) :
@@ -100,6 +101,20 @@ class DatabaseHelper(context: Context) :
         return writableDatabase.insert(TABLE_USERS, null, values)
     }
 
+    fun updateUserProfile(userId: Int, email: String, phone: String): Boolean {
+        val values = ContentValues().apply {
+            put("Email", email.trim())
+            put("PhoneNumber", phone.trim())
+        }
+        val rows = writableDatabase.update(
+            TABLE_USERS,
+            values,
+            "UserID = ?",
+            arrayOf(userId.toString()),
+        )
+        return rows > 0
+    }
+
     fun isUsernameTaken(username: String): Boolean = readableDatabase.query(
         TABLE_USERS,
         arrayOf("UserID"),
@@ -153,42 +168,122 @@ class DatabaseHelper(context: Context) :
         }
     }
 
-    /** Inserts local sample data once, when the Concerts table is empty. */
+    fun getTransactionsByUser(userId: Int): List<TransactionItem> {
+        val result = mutableListOf<TransactionItem>()
+        val sql = """
+            SELECT t.TransactionID, t.UserId, t.ConcertId, t.Quantity,
+                   c.Price, c.Title, c.Venue, c.Date, c.Image
+            FROM "Transaction" t
+            INNER JOIN Concerts c ON t.ConcertId = c.ConcertID
+            WHERE t.UserId = ?
+            ORDER BY t.TransactionID DESC
+        """.trimIndent()
+        readableDatabase.rawQuery(sql, arrayOf(userId.toString())).use { cursor ->
+            while (cursor.moveToNext()) {
+                result.add(
+                    TransactionItem(
+                        transactionId = cursor.getInt(cursor.getColumnIndexOrThrow("TransactionID")),
+                        userId = cursor.getInt(cursor.getColumnIndexOrThrow("UserId")),
+                        concertId = cursor.getInt(cursor.getColumnIndexOrThrow("ConcertId")),
+                        quantity = cursor.getInt(cursor.getColumnIndexOrThrow("Quantity")),
+                        price = cursor.getInt(cursor.getColumnIndexOrThrow("Price")),
+                        title = cursor.getString(cursor.getColumnIndexOrThrow("Title")) ?: "",
+                        venue = cursor.getString(cursor.getColumnIndexOrThrow("Venue")) ?: "",
+                        date = cursor.getString(cursor.getColumnIndexOrThrow("Date")) ?: "",
+                        image = cursor.getString(cursor.getColumnIndexOrThrow("Image")) ?: "",
+                    ),
+                )
+            }
+        }
+        return result
+    }
+
+    fun updateTransactionQuantity(transactionId: Int, newQuantity: Int): Boolean {
+        if (newQuantity <= 0) return false
+        val values = ContentValues().apply {
+            put("Quantity", newQuantity)
+        }
+        val rows = writableDatabase.update(
+            "\"Transaction\"",
+            values,
+            "TransactionID = ?",
+            arrayOf(transactionId.toString()),
+        )
+        return rows > 0
+    }
+
+    fun deleteTransaction(transactionId: Int): Boolean {
+        val rows = writableDatabase.delete(
+            "\"Transaction\"",
+            "TransactionID = ?",
+            arrayOf(transactionId.toString()),
+        )
+        return rows > 0
+    }
+
+    fun cancelTransactionAndRestoreStock(transactionId: Int, concertId: Int, quantity: Int): Boolean {
+        val db = writableDatabase
+        db.beginTransaction()
+        return try {
+            val deleted = db.delete(
+                "\"Transaction\"",
+                "TransactionID = ?",
+                arrayOf(transactionId.toString()),
+            )
+            if (deleted <= 0) return false
+            db.compileStatement("UPDATE Concerts SET Stock = Stock + ? WHERE ConcertID = ?").run {
+                bindLong(1, quantity.toLong())
+                bindLong(2, concertId.toLong())
+                executeUpdateDelete()
+            }
+            db.setTransactionSuccessful()
+            true
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    /** Inserts local sample data once, when Users or Concerts table is empty. */
     fun seedDummyConcertIfEmpty() {
         val db = writableDatabase
-        val count = db.rawQuery("SELECT COUNT(*) FROM Concerts", null).use { cursor ->
-            cursor.moveToFirst()
-            cursor.getInt(0)
-        }
-        if (count != 0) return
-
         db.beginTransaction()
         try {
-            db.execSQL(
-                """INSERT OR IGNORE INTO Users (UserID, Email, Username, PhoneNumber, Password)
-                    VALUES (1, 'demo@concertx.test', 'concertx_demo', '081234567890', 'password123')""".trimIndent(),
-            )
-            val samples = listOf(
-                Concert(1, "A Beautiful Blur", "LANY", "Indonesia Arena", "Jakarta", -6.2153, 106.8036, "2027-03-14", 850000, "", "LANY live in Jakarta.", 500),
-                Concert(2, "Buzz World Tour", "NIKI", "Indonesia Arena", "Jakarta", -6.2153, 106.8036, "2027-04-18", 950000, "", "NIKI live in Jakarta.", 500),
-                Concert(3, "Tur Manusia", "Tulus", "Indonesia Arena", "Jakarta", -6.2153, 106.8036, "2027-05-23", 650000, "", "Tulus live in Jakarta.", 500),
-            )
-            samples.forEach { concert ->
-                val values = ContentValues().apply {
-                    put("ConcertID", concert.concertId)
-                    put("Title", concert.title)
-                    put("Artist", concert.artist)
-                    put("Venue", concert.venue)
-                    put("City", concert.city)
-                    put("Latitude", concert.latitude)
-                    put("Longitude", concert.longitude)
-                    put("Date", concert.date)
-                    put("Price", concert.price)
-                    put("Image", concert.image)
-                    put("Description", concert.description)
-                    put("Stock", concert.stock)
+            val userCount = db.rawQuery("SELECT COUNT(*) FROM Users", null).use { cursor ->
+                if (cursor.moveToFirst()) cursor.getInt(0) else 0
+            }
+            if (userCount == 0) {
+                db.execSQL(
+                    """INSERT OR IGNORE INTO Users (UserID, Email, Username, PhoneNumber, Password)
+                        VALUES (1, 'demo@concertx.test', 'concertx_demo', '081234567890', 'password123')""".trimIndent(),
+                )
+            }
+
+            val concertCount = db.rawQuery("SELECT COUNT(*) FROM Concerts", null).use { cursor ->
+                if (cursor.moveToFirst()) cursor.getInt(0) else 0
+            }
+            if (concertCount == 0) {
+                val samples = listOf(
+                    Concert(1, "A Beautiful Blur", "LANY", "Indonesia Arena", "Jakarta", -6.2153, 106.8036, "2027-03-14", 850000, "", "LANY live in Jakarta.", 500),
+                    Concert(2, "Buzz World Tour", "NIKI", "Indonesia Arena", "Jakarta", -6.2153, 106.8036, "2027-04-18", 950000, "", "NIKI live in Jakarta.", 500),
+                    Concert(3, "Tur Manusia", "Tulus", "Indonesia Arena", "Jakarta", -6.2153, 106.8036, "2027-05-23", 650000, "", "Tulus live in Jakarta.", 500),
+                )
+                samples.forEach { concert ->
+                    val values = ContentValues().apply {
+                        put("ConcertID", concert.concertId)
+                        put("Title", concert.title)
+                        put("Artist", concert.artist)
+                        put("Venue", concert.venue)
+                        put("City", concert.city)
+                        put("Latitude", concert.latitude)
+                        put("Longitude", concert.longitude)
+                        put("Date", concert.date)
+                        put("Price", concert.price)
+                        put("Image", concert.image)
+                        put("Description", concert.description)
+                        put("Stock", concert.stock)
+                    }
+                    db.insertOrThrow(TABLE_CONCERTS, null, values)
                 }
-                db.insertOrThrow(TABLE_CONCERTS, null, values)
             }
             db.setTransactionSuccessful()
         } finally {
